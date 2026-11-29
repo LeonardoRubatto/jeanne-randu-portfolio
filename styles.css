@@ -297,7 +297,7 @@ button {
   top: 104px;
   left: 32px;
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -305,12 +305,12 @@ button {
 .prologue-discipline {
   position: absolute;
   z-index: 4;
-  top: 152px;
+  top: 144px;
   left: 32px;
   max-width: 260px;
   margin: 0;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1.12;
 }
@@ -380,21 +380,15 @@ button {
 }
 
 .prologue-axis--matter {
-  top: 39%;
+  top: max(39%, 280px);
   left: 7%;
   color: transparent;
-  /* Raising the multiplier (10vw -> 13vw -> 15vw) made MATIÈRE bigger at
-     EVERY width, including 900-1440px, where it then overlapped the
-     manifesto text at the bottom-left (confirmed: at 1120px the old
-     10vw/160px-cap version never overlapped anything, measured directly
-     against the live site). The actual problem was narrower: this was
-     already fine up to ~1440px and only read as "unchanged" on a wider
-     monitor, where the 160px cap was the binding constraint the whole
-     time (10vw alone exceeds 160px past a 1600px-wide viewport). Back to
-     the original 10vw multiplier (safe at every width this was ever
-     checked at), cap raised much further instead (160 -> 320) so it
-     keeps growing well past 1600px on an actually wide screen. */
-  font-size: clamp(72px, 10vw, 320px);
+  /* min(10vw, 15vh) is origin/main's own fix for a short-viewport overlap
+     against the manifesto text (several iterations on that branch — see
+     git log). That guard is worth keeping as-is; only the cap (160px) was
+     too low to ever grow further on a wide monitor, which is the separate
+     complaint this raises it for. */
+  font-size: clamp(64px, min(10vw, 15vh), 320px);
   font-variation-settings: "wght" 640;
   letter-spacing: -0.07em;
   -webkit-text-stroke: 1px var(--ink);
@@ -463,11 +457,11 @@ button {
   text-transform: uppercase;
 }
 
-.prologue-manifesto p {
+.manifesto-copy {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(20px, 2.4vw, 36px);
-  line-height: 1.16;
+  font-size: clamp(17px, min(2.2vw, 3.4vh), 32px);
+  line-height: 1.18;
 }
 
 .section-heading {
@@ -835,7 +829,6 @@ button {
   width: 57%;
   height: 56%;
   padding: 8px;
-  transform: rotate(-2deg);
 }
 
 .cabane-media--exterior img,
@@ -850,7 +843,6 @@ button {
   right: 0;
   width: 42%;
   height: 42%;
-  transform: rotate(1.5deg);
 }
 
 .cabane-media--bedroom {
@@ -859,7 +851,6 @@ button {
   bottom: 2%;
   width: 43%;
   height: 39%;
-  transform: rotate(-1deg);
 }
 
 .cabane-media--plan {
@@ -869,7 +860,6 @@ button {
   width: 38%;
   height: 34%;
   padding: 8px;
-  transform: rotate(2deg);
 }
 
 /* Nike: the canvas is a removable tiled veil over a project patchwork. */
@@ -1653,7 +1643,8 @@ button {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.6;
+  color: #fff;
+  opacity: 1;
 }
 
 .footer-bottom a,
@@ -1886,10 +1877,10 @@ body.lightbox-lock {
 
   .prologue-rule--one { left: 20%; }
   .prologue-rule--two { bottom: 24%; }
-  .prologue-kicker { top: 80px; left: 16px; }
+  .prologue-kicker { top: 80px; left: 16px; font-size: 16px; }
 
   .prologue-discipline {
-    top: 112px;
+    top: 104px;
     left: 16px;
     max-width: 220px;
     font-size: 20px;
@@ -1930,8 +1921,8 @@ body.lightbox-lock {
     height: 57%;
   }
 
-  .prologue-axis--matter { top: 40%; left: 1%; font-size: 19vw; }
-  .prologue-axis--light { right: 4%; bottom: 20%; font-size: 25vw; }
+  .prologue-axis--matter { top: 40%; left: 1%; font-size: clamp(64px, 19vw, 88px); }
+  .prologue-axis--light { right: 4%; bottom: 20%; font-size: clamp(84px, 25vw, 116px); }
   .prologue-axis--use { right: 12px; top: 38%; }
 
   .prologue-contrast-mask {
@@ -2113,6 +2104,14 @@ body.lightbox-lock {
   .cabane-media--interior { width: 40%; height: 42%; }
   .cabane-media--bedroom { width: 42%; height: 38%; }
   .cabane-media--plan { width: 40%; height: 34%; }
+
+  /* On mobile this card's box is much more portrait than the (landscape)
+     render it holds, so the desktop rule's object-fit: contain left huge
+     empty cream margins above/below the image instead of a thin matting
+     border. Cover it here instead — same crop behaviour as the interior/
+     bedroom photos already use — so the card reads as a photo, not mostly
+     empty paper. */
+  .cabane-media--exterior img { object-fit: cover; }
 
   /* Same reasoning/history as cabane above: 190 -> 275 -> 1618 -> 320svh.
      Same Moka-reference course-correction: a more modest ~1.4x bump over
