@@ -8,4 +8,9 @@
 - « Atmospheric Depth Gallery » par Houmahani Kane pour Codrops, MIT. https://github.com/houmahani/codrops-depth-gallery
 - « Parallax Floating » par Daniel Petho (Fancy Components), MIT. https://fancycomponents.dev/r/parallax-floating.json
 - « Variable Font Cursor Proximity » par Daniel Petho (Fancy Components), MIT. https://fancycomponents.dev/r/variable-font-cursor-proximity.json
-- Instrument Serif et Instrument Sans, SIL Open Font License.
+- Alegreya, par Juan Pablo del Peral / Huerta Tipográfica, SIL Open Font License. https://fonts.google.com/specimen/Alegreya
+- Archivo, par Omnibus-Type, SIL Open Font License. https://fonts.google.com/specimen/Archivo
+- Oswald (titre du projet Nike), par Vernon Adams / Kalapi Gajjar / Cyreal, SIL Open Font License. https://fonts.google.com/specimen/Oswald
+- Lora (titre du projet Véranda), par Cyreal, SIL Open Font License. https://fonts.google.com/specimen/Lora
+- EB Garamond (titre du projet Cave), par Georg Duffner / Octavio Pardo, SIL Open Font License. https://fonts.google.com/specimen/EB+Garamond
+- Bodoni Moda (titre du projet Stand YSL), par Indian Type Foundry, SIL Open Font License. https://fonts.google.com/specimen/Bodoni+Moda

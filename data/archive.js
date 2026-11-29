@@ -1,5 +1,5 @@
 // =====================================================
-// Généré automatiquement par scripts/sync-content.mjs le 2026-09-02.
+// Généré automatiquement par scripts/sync-content.mjs le 2026-11-28.
 // Ne pas éditer ce fichier à la main — modifier les fichiers dans csv/
 // puis relancer "npm run sync". Ne pas renommer window.SITE_ARCHIVE.
 // =====================================================

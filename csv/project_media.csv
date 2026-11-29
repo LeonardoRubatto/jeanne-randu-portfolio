@@ -20,3 +20,6 @@ cave,detail,1,./assets/projects/cave/cave-tasting.webp,Comptoir de dégustation 
 cave,plan,1,./assets/projects/cave/cave-plan.webp,Vue de dessus de l’aménagement de la cave,03,Plan · circulation
 cave,exhibition,2,./assets/projects/cave/cave-exhibition.webp,Zone d’exposition de la cave,01,Zone d’exposition
 cave,overview,2,./assets/projects/cave/cave-overview.webp,Vue de dessus de la cave,02,Vue d’ensemble
+ysl,main,1,./assets/projects/ysl/ysl-overview.webp,Vue d’ensemble du stand YSL avec son mur de bois terracotta et ses socles à parfums,02,Vue d’ensemble
+ysl,detail,1,./assets/projects/ysl/ysl-detail.webp,Détail du plafond sculptural et du comptoir d’accueil du stand YSL,03,Plafond & accueil
+ysl,plan,1,./assets/projects/ysl/ysl-plan.webp,Vue axonométrique du stand YSL,01,Volumétrie d’ensemble

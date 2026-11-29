@@ -1,5 +1,5 @@
 // =====================================================
-// Généré automatiquement par scripts/optimize-images.mjs le 2026-09-02.
+// Généré automatiquement par scripts/optimize-images.mjs le 2026-11-28.
 // Ne pas éditer à la main. Liste, pour chaque photo source, les largeurs
 // AVIF/WebP réellement générées à côté d'elle (jamais de agrandissement
 // au-delà de la résolution native — donc pas toujours 640/960/1536).
@@ -92,6 +92,19 @@ window.SITE_IMAGE_VARIANTS = {
   ],
   "./assets/projects/cave/cave-overview.webp": [
     640
+  ],
+  "./assets/projects/ysl/ysl-overview.webp": [
+    640,
+    960
+  ],
+  "./assets/projects/ysl/ysl-detail.webp": [
+    640,
+    960,
+    1536
+  ],
+  "./assets/projects/ysl/ysl-plan.webp": [
+    640,
+    960
   ],
   "./assets/projects/archive/louboutin.webp": [
     640,

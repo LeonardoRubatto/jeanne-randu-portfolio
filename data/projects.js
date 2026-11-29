@@ -1,5 +1,5 @@
 // =====================================================
-// Généré automatiquement par scripts/sync-content.mjs le 2026-09-02.
+// Généré automatiquement par scripts/sync-content.mjs le 2026-11-28.
 // Ne pas éditer ce fichier à la main — modifier les fichiers dans csv/
 // puis relancer "npm run sync". Ne pas renommer window.SITE_PROJECTS.
 // =====================================================
@@ -237,6 +237,49 @@ window.SITE_PROJECTS = [
         "alt": "Vue de dessus de la cave",
         "captionNumber": "02",
         "captionLabel": "Vue d’ensemble"
+      }
+    ]
+  },
+  {
+    "slug": "ysl",
+    "order": 5,
+    "number": "05",
+    "indexTitle": "Révéler l’essence",
+    "indexMeta": "Stand YSL · Scénographie événementielle",
+    "panelType": "Révéler l’essence · Scénographie événementielle",
+    "h2Line1": "Écrin",
+    "h2Middle": "",
+    "h2Line2": "du Sud",
+    "description": "Ce projet propose une interprétation scénographique de l’univers Yves Saint Laurent à travers une immersion inspirée des paysages et de l’art de vivre méditerranéens. L’espace est imaginé comme un écrin sensoriel où les parfums deviennent les éléments centraux d’une expérience de découverte. Les formes organiques, les compositions végétales et les jeux de transparence créent un parcours fluide, chaleureux et raffiné, invitant le visiteur à explorer l’univers de la maison.",
+    "heroImage": "./assets/projects/ysl/ysl-overview.webp",
+    "galleryAriaLabel": "Vues du projet Stand YSL · Écrin méditerranéen",
+    "footerTag1": "Formes organiques",
+    "footerTag2": "Compositions végétales",
+    "footerTag3": "Jeux de transparence",
+    "media": [
+      {
+        "slot": "main",
+        "stage": 1,
+        "image": "./assets/projects/ysl/ysl-overview.webp",
+        "alt": "Vue d’ensemble du stand YSL avec son mur de bois terracotta et ses socles à parfums",
+        "captionNumber": "02",
+        "captionLabel": "Vue d’ensemble"
+      },
+      {
+        "slot": "detail",
+        "stage": 1,
+        "image": "./assets/projects/ysl/ysl-detail.webp",
+        "alt": "Détail du plafond sculptural et du comptoir d’accueil du stand YSL",
+        "captionNumber": "03",
+        "captionLabel": "Plafond & accueil"
+      },
+      {
+        "slot": "plan",
+        "stage": 1,
+        "image": "./assets/projects/ysl/ysl-plan.webp",
+        "alt": "Vue axonométrique du stand YSL",
+        "captionNumber": "01",
+        "captionLabel": "Volumétrie d’ensemble"
       }
     ]
   }

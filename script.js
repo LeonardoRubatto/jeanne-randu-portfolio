@@ -82,9 +82,12 @@
 
   // Widened further (0.49-0.84, was 0.49-0.77) so each photo needs
   // noticeably more scrolling before the next one arrives. Cave's own
-  // reveal window below is pushed out to start at the same 0.84 to match.
-  const PHOTO_ARRIVAL_START = 0.49;
-  const PHOTO_ARRIVAL_END = 0.84;
+  // reveal window used to start at the same 0.84 to match — now at 5
+  // panels it's REVEAL_WINDOWS_5's cave entry, 0.672, so these two are
+  // rescaled by the same ×0.8 (see REVEAL_WINDOWS_5's comment) to land on
+  // that exact same boundary again instead of running past it.
+  const PHOTO_ARRIVAL_START = 0.392;
+  const PHOTO_ARRIVAL_END = 0.672;
 
   function placePhotoCard(card, progress) {
     const x = Number(card.dataset.x || -50);
@@ -96,21 +99,36 @@
     card.style.transform = `translate(${x}%, ${y}%) translateY(${lift}px) rotate(${rotation * progress}deg) scale(${scale})`;
   }
 
-  // Hand-tuned for today's 4 primary panels — interleaved on purpose with
-  // the véranda photo-stack's own arrival windows below (panel 3's window
-  // only starts at 0.77, after the photo stack has had room to fan out).
-  // A panel count other than 4 falls back to evenly-spaced windows in
-  // revealWindowsFor() rather than leaving later panels' clip-path
-  // undefined — but that fallback is a safety net, not a substitute for
-  // hand-tuning a new primary panel's choreography (see CONTENT.md).
-  const REVEAL_WINDOWS_DEFAULT = [
+  // Hand-tuned for the original 4 primary panels — interleaved on purpose
+  // with the véranda photo-stack's own arrival windows below. Kept as a
+  // named reference (not reachable at today's panel count) for the ratio
+  // REVEAL_WINDOWS_5 below was derived from.
+  const REVEAL_WINDOWS_4 = [
     [0.16, 0.31],
     [0.37, 0.52],
     [0.84, 0.91],
   ];
 
+  // Adding YSL as a 5th primary panel left these four windows computed by
+  // revealWindowsFor()'s generic evenly-spaced fallback instead of
+  // REVEAL_WINDOWS_4 — which also meant cave's reveal moved from 0.84 to
+  // 0.52, well before PHOTO_ARRIVAL_END (0.84, unchanged below) finished
+  // fanning out véranda's photo-stack, so cave visibly covered véranda
+  // mid-animation. Each REVEAL_WINDOWS_4 bound ×0.8 reproduces the exact
+  // same absolute scroll distance per panel at 5 panels instead of 4
+  // (.projects-scroll's height grows by the matching 5/4 below), so
+  // nike/véranda/cave keep their original pacing exactly and only ysl's
+  // window (reusing cave's old fraction) is actually new.
+  const REVEAL_WINDOWS_5 = [
+    [0.128, 0.248],
+    [0.296, 0.416],
+    [0.672, 0.728],
+    [0.84, 0.91],
+  ];
+
   function revealWindowsFor(count) {
-    if (count - 1 === REVEAL_WINDOWS_DEFAULT.length) return REVEAL_WINDOWS_DEFAULT;
+    if (count - 1 === REVEAL_WINDOWS_5.length) return REVEAL_WINDOWS_5;
+    if (count - 1 === REVEAL_WINDOWS_4.length) return REVEAL_WINDOWS_4;
     const windows = [];
     for (let index = 1; index < count; index += 1) {
       const span = 1 / count;
@@ -151,16 +169,17 @@
   // Hand-tuned within the overall pinned-scroll progress: each window
   // sits inside that panel's own dominant range (after its own reveal
   // has finished, before the next panel's reveal takes over), so the
-  // crossfade never fights the panel-to-panel transition.
+  // crossfade never fights the panel-to-panel transition. Rescaled ×0.8
+  // along with REVEAL_WINDOWS_5 above (same reasoning: same absolute
+  // scroll distance, now out of a 5-panel track instead of 4).
   const STAGE_WINDOWS_DESKTOP = {
-    cabane: [0.05, 0.14],
-    // Nike's own reveal finishes at 0.31 and véranda's starts covering it
-    // at 0.37 (see REVEAL_WINDOWS_DEFAULT), so this only has a 0.06
-    // window to work with — pushed further into it (was 0.32-0.4, started
-    // almost immediately after nike settled) so the first poster gets
-    // real time on screen before the crossfade begins.
-    nike: [0.345, 0.365],
-    cave: [0.93, 0.99],
+    cabane: [0.04, 0.112],
+    // Nike's own reveal finishes at 0.248 and véranda's starts covering it
+    // at 0.296 (see REVEAL_WINDOWS_5), so this only has a ~0.05 window to
+    // work with — pushed well into it so the first poster gets real time
+    // on screen before the crossfade begins.
+    nike: [0.276, 0.292],
+    cave: [0.744, 0.792],
   };
 
   function updateStagesDesktop(progress) {
@@ -222,16 +241,23 @@
   desktop.addEventListener?.("change", requestScrollUpdate);
   reducedMotion.addEventListener?.("change", requestScrollUpdate);
 
-  // Hand-tuned for today's 4 index-list entries, same reasoning as
-  // REVEAL_WINDOWS_DEFAULT above — kept exact for 4, evenly spaced
-  // otherwise so a jump target never comes back undefined.
-  const JUMP_STOPS_DEFAULT = [0.02, 0.32, 0.6, 0.92];
+  // Hand-tuned for the original 4 index-list entries — kept as a named
+  // reference for the ratio JUMP_STOPS_5 was derived from, same as
+  // REVEAL_WINDOWS_4 above.
+  const JUMP_STOPS_4 = [0.02, 0.32, 0.6, 0.92];
+
+  // ×0.8 of JUMP_STOPS_4 (cabane/nike/véranda/cave keep landing exactly
+  // where they used to — just past each one's own reveal, or inside
+  // véranda's dwell), plus ysl's own stop just past its reveal end
+  // (REVEAL_WINDOWS_5: 0.91).
+  const JUMP_STOPS_5 = [0.016, 0.256, 0.48, 0.736, 0.94];
 
   function jumpStopsFor(count) {
-    if (count === JUMP_STOPS_DEFAULT.length) return JUMP_STOPS_DEFAULT;
+    if (count === JUMP_STOPS_5.length) return JUMP_STOPS_5;
+    if (count === JUMP_STOPS_4.length) return JUMP_STOPS_4;
     if (count <= 1) return [0.02];
-    const first = JUMP_STOPS_DEFAULT[0];
-    const last = JUMP_STOPS_DEFAULT[JUMP_STOPS_DEFAULT.length - 1];
+    const first = JUMP_STOPS_4[0];
+    const last = JUMP_STOPS_4[JUMP_STOPS_4.length - 1];
     return Array.from({ length: count }, (_, index) => first + (last - first) * (index / (count - 1)));
   }
 
@@ -751,6 +777,7 @@
           ".project-panel--cabane .project-media",
           ".project-panel--veranda .project-media",
           ".project-panel--cave .project-media",
+          ".project-panel--ysl .project-media",
           ".nike-poster",
         ].join(", "),
       ),
