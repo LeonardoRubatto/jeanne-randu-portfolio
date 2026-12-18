@@ -1,0 +1,18 @@
+# Cloudflare Pages : en-têtes de sécurité du site. Le site est publié tel quel depuis la racine du dépôt
+# (réglage Cloudflare sans commande de construction) : ce fichier doit rester à la racine.
+# Les en-têtes nosniff et Referrer-Policy sont déjà ajoutés par Cloudflare : ne pas les doubler.
+# Content-Security-Policy : le site n'appelle rien d'extérieur (polices auto-hébergées, aucune mesure d'audience, aucun formulaire).
+# style-src 'unsafe-inline' : styles posés par script (animations). Les blocs JSON-LD de référencement ne sont pas du script exécuté.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+# Images, polices : revérifiées chaque jour (une image remplacée sous le même nom apparaît sous 24 h).
+/assets/*
+  Cache-Control: public, max-age=86400
+# L'adresse pages.dev ne doit jamais être indexée en concurrence du vrai domaine.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+# Le vrai domaine ne se charge qu'en HTTPS (six mois ; ni sous-domaines, ni liste « preload », pour pouvoir revenir en arrière).
+https://jeanne-randu.fr/*
+  Strict-Transport-Security: max-age=15552000
